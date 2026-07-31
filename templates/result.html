@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizt - Resultados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="result-container">
+        <h1>¡Cuestionario Finalizado!</h1>
+        <h2>Resultado del cuestionario:</h2>
+
+        <div class="stats-box">
+            <p><strong>Preguntas respondidas:</strong> {{ totales }}</p>
+        </div>
+
+        <div style="margin-top:18px; text-align:center;">
+            <h2>Según tus respuestas, el insecto es:</h2>
+            <h1>{{ bicho_name }}</h1>
+            {% if answers %}
+            <p style="margin-top:10px; font-size:0.95rem; color: #444;">Respuestas registradas: {{ answers|join(', ') }}</p>
+            {% endif %}
+            <p><a href="{{ url_for('index') }}" class="btn-restart">Volver a iniciar</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

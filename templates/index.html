@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Picaduras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <div class="logo-box">
+            <img src="{{ url_for('static', filename='image.png') }}" alt="Bichos logo" class="logo-img">
+        </div>
+        <h1>¿Qué bicho me picó?</h1>
+        <div class="btn-container">
+            <form method="post" action="{{ url_for('index') }}">
+                {% for q in quises %}
+                <button class="btn btn-primary" type="submit" name="quiz" value="{{ q[0] }}">{{ q[1] }}</button>
+                {% endfor %}
+            </form>
+        </div>
+    </div>
+</body>
+</html>

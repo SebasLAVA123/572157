@@ -1,0 +1,178 @@
+:root {
+    --bichos-blue: #365B88;
+    --bichos-yellow: #FFC93C;
+    --bichos-orange: #F8961D;
+    --bichos-white: #f0d356;
+    --bichos-blanko: #ffffff;
+    --bichos-black: #000000;
+    --bichos-gray: #CCCCCC;
+}
+
+/* Make sizing predictable so width:100% includes padding/border */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    background-color: var(--bichos-blue);
+    color: var(--bichos-blanko);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.card {
+    background: var(--bichos-white);
+    color: var(--bichos-black);
+    padding: 48px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+h1 {
+    color: var(--bichos-black);
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+.logo-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.logo-img {
+    width: 170px;
+    max-width: 100%;
+    height: auto;
+}
+.btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+/* Ensure buttons inside the form are spaced when the form is the only child */
+.btn-container form {
+    display : flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.btn {
+    padding: 16px 44px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%;
+}
+.btn-primary {
+    background-color: var(--bichos-orange);
+}
+.btn-primary:hover {
+    background-color: #e68a19;
+}
+.btn-secondary {
+    background-color: var(--bichos-blue);
+}
+.btn-secondary:hover {
+    background-color: #2d4f7a;
+}
+.btn:active {
+    transform: scale(0.98);
+}
+a{
+    text-decoration: none;
+    width: 100%;
+}
+
+/* Test page styles */
+.quiz-container {
+    background: var(--bichos-white);
+    color: var(--bichos-black);
+    padding: 34px;
+    border-radius: 12px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.12);
+    max-width: 700px;
+    width: 92%;
+    margin: 20px auto;
+}
+.question-text {
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+}
+.options-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bichos-blue);
+    color: var(--bichos-blanko);
+    padding: 14px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+.option-label input[type="radio"] {
+    transform: scale(1.1);
+}
+.btn-submit {
+    background: var(--bichos-orange);
+    color: var(--bichos-blanko);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Result page styles */
+.result-container {
+    background: var(--bichos-white);
+    color: var(--bichos-black);
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.12);
+    max-width: 700px;
+    width: 92%;
+    margin: 20px auto;
+    text-align: center;
+}
+.stats-box p { margin: 8px 0; font-size: 1.05rem; }
+.correct { color: #2e7d32; font-weight: 700; }
+.incorrect { color: #c62828; font-weight: 700; }
+.score-badge {
+    display: inline-block;
+    background: var(--bichos-blue);
+    color: var(--bichos-white);
+    padding: 16px 30px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+.btn-restart {
+    display: inline-block;
+    margin-top: 18px;
+    background: var(--bichos-orange);
+    color: var(--bichos-blanko);
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+@media (max-width: 520px) {
+    .options-container { grid-template-columns: 1fr; }
+    .logo-img { width: 120px; }
+}
